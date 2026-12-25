@@ -5,9 +5,15 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { siteConfig, type WorkItem } from "@/content/site";
+import { useInquiry } from "@/components/theme-provider";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function WorkSection() {
+  const { openInquiry } = useInquiry();
   const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const titleId = useId();
@@ -42,6 +48,29 @@ export function WorkSection() {
       if (event.key === "Escape") {
         event.preventDefault();
         closeCaseStudy();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !dialogRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -182,6 +211,7 @@ export function WorkSection() {
 
             {/* Dialog Panel */}
             <motion.div
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
@@ -332,14 +362,17 @@ export function WorkSection() {
                   >
                     Close preview
                   </button>
-                  <a
-                    href={selectedWork.liveUrl}
-                    onClick={closeCaseStudy}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary-color)] px-4 py-2 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeCaseStudy();
+                      openInquiry();
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--primary-color)] px-4 py-2 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
                   >
                     Start a similar project
                     <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  </button>
                 </div>
               </div>
             </motion.div>

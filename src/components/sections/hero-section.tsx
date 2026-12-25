@@ -136,7 +136,7 @@ export function HeroSection() {
         >
           <img
             src={siteConfig.hero.imageSrc}
-            alt={siteConfig.hero.imageAlt}
+            alt=""
             loading="eager"
             decoding="async"
             fetchPriority="high"
@@ -184,7 +184,11 @@ export function HeroSection() {
           <button
             type="button"
             onClick={() => openInquiry()}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[var(--primary-color)] px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(38,103,255,0.45)] transition-all duration-200 hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 sm:w-auto"
+            style={{
+              boxShadow:
+                "0 8px 24px -6px color-mix(in srgb, var(--primary-color) 45%, transparent)",
+            }}
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[var(--primary-color)] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 sm:w-auto"
           >
             <span
               aria-hidden="true"

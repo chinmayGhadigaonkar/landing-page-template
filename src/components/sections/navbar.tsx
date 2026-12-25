@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/content/site";
+import { BrandMark } from "@/components/brand-mark";
 import { useInquiry } from "@/components/theme-provider";
 
 /**
@@ -44,19 +45,7 @@ export function Navbar() {
               href="#home"
               className="group inline-flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-neutral-900 transition-colors hover:text-[var(--primary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 rounded-sm"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 text-[var(--primary-color)] transition-transform duration-200 group-hover:scale-105"
-              >
-                <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" fill="currentColor" />
-                <rect x="9" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
-                <rect x="9" y="9" width="5.5" height="5.5" rx="1" fill="currentColor" />
-              </svg>
+              <BrandMark className="h-4 w-4 transition-transform duration-200 group-hover:scale-105" />
               <span>{siteConfig.brand.wordmark}</span>
             </a>
           </div>

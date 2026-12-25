@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useInquiry } from "@/components/theme-provider";
@@ -8,11 +8,13 @@ import { useToast } from "@/components/toast-provider";
 import { siteConfig } from "@/content/site";
 
 const PACKAGE_OPTIONS = [
-  "One Pager",
-  "Company Site",
-  "Custom work",
+  ...siteConfig.pricing.packages.map((p) => p.name),
+  siteConfig.pricing.customWork.title,
   "General inquiry",
-] as const;
+];
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 type FormErrors = {
   name?: string;
@@ -39,6 +41,11 @@ export function InquiryModal() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   // Reset form state cleanly whenever modal is opened/reopened
   useEffect(() => {
     if (isInquiryOpen) {
@@ -51,13 +58,50 @@ export function InquiryModal() {
     }
   }, [isInquiryOpen, selectedTier]);
 
-  // Escape dismissal & scroll lock while open
+  // Focus management (on-open, restore-on-close), Tab focus trap, Escape dismissal & scroll lock
   useEffect(() => {
     if (!isInquiryOpen) return;
 
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const focusTimer = window.setTimeout(() => {
+      if (nameInputRef.current) {
+        nameInputRef.current.focus();
+      } else {
+        closeButtonRef.current?.focus();
+      }
+    }, 30);
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         closeInquiry();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey) {
+          if (active === first || !dialogRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -66,8 +110,13 @@ export function InquiryModal() {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocusRef.current && document.contains(previousFocusRef.current)) {
+        previousFocusRef.current.focus();
+      }
+      previousFocusRef.current = null;
     };
   }, [isInquiryOpen, closeInquiry]);
 
@@ -122,6 +171,7 @@ export function InquiryModal() {
 
           {/* Dialog panel */}
           <motion.div
+            ref={dialogRef}
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -144,10 +194,11 @@ export function InquiryModal() {
                 </p>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={closeInquiry}
                 aria-label="Close inquiry modal"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-neutral-900"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-200 text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -200,6 +251,7 @@ export function InquiryModal() {
                         Name
                       </label>
                       <input
+                        ref={nameInputRef}
                         id="inquiry-name"
                         type="text"
                         value={name}
@@ -320,7 +372,7 @@ export function InquiryModal() {
                     <button
                       type="button"
                       onClick={closeInquiry}
-                      className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
+                      className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
                     >
                       Cancel
                     </button>

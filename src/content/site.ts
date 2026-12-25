@@ -438,7 +438,7 @@ export const siteConfig = {
           { label: "Delivered in 1–2 weeks" },
           { label: "SEO setup, hosting & deployment" },
           { label: "Private Slack channel (24h response)" },
-          { label: "Additional pages available", badge: "+$3,000/page" },
+          { label: "Additional pages available", badge: "+$1,000/page" },
         ],
         ctaLabel: "Start your landing page",
       },

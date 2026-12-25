@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { useInquiry } from "@/components/theme-provider";
 import { useCopyEmail } from "@/components/toast-provider";
 import { siteConfig } from "@/content/site";
@@ -97,24 +98,7 @@ export function Footer() {
               href="#home"
               className="inline-flex items-center gap-2.5 text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 rounded-sm"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[var(--primary-color)] text-white transition-colors duration-200"
-              >
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="h-3.5 w-3.5"
-                >
-                  <path
-                    d="M3 12V4L8 9.5L13 4V12"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+              <BrandMark className="h-5 w-5 transition-colors duration-200" />
               <span className="font-display text-base font-semibold tracking-tight">
                 {brand.wordmark}
               </span>

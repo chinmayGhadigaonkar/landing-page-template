@@ -29,17 +29,19 @@ type ChatMessage = {
   };
 };
 
+const BRAND_DOMAIN = siteConfig.brand.email.split("@")[1] ?? "example.com";
+
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "m-1",
-    sender: "Maya",
-    initials: "ML",
+    sender: siteConfig.brand.contactName,
+    initials: siteConfig.brand.contactName.slice(0, 2).toUpperCase(),
     avatarColor: "bg-[var(--primary-color)] text-white",
     time: "10:14 AM",
     text: "Shipped the updated hero spring curve and tighter mobile rhythm.",
     previewCard: {
       title: "Preview · hero-spring-v3",
-      subtitle: "northbridge-preview.app/v3",
+      subtitle: `${BRAND_DOMAIN}/v3`,
       status: "Ready",
     },
   },
@@ -90,7 +92,7 @@ function DesigningScene() {
             <span className="h-2 w-2 rounded-full bg-neutral-300" />
           </div>
           <span className="ml-1 font-mono text-[10px] font-medium text-neutral-600">
-            Northbridge v2.2
+            {siteConfig.brand.wordmark} v2.2
           </span>
         </div>
 
@@ -231,7 +233,7 @@ function DesigningScene() {
               />
             </svg>
             <span className="mt-2.5 rounded-full bg-[var(--primary-color)] px-2 py-0.5 text-[9.5px] font-medium text-white shadow-sm">
-              Maya
+              {siteConfig.brand.contactName}
             </span>
           </motion.div>
         </div>
@@ -268,7 +270,7 @@ function DevelopmentScene() {
       <div className="relative z-10 mb-3 flex w-full max-w-[320px] items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/90 bg-white px-2.5 py-1 text-[10px] font-medium text-emerald-700 shadow-xs">
           <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </span>
           Live · Production
@@ -297,7 +299,7 @@ function DevelopmentScene() {
               <span className="h-1.5 w-1.5 rounded-full bg-neutral-300" />
             </div>
             <div className="mx-auto flex h-3.5 w-36 items-center justify-center rounded-sm bg-neutral-200/60 font-mono text-[8.5px] text-neutral-500">
-              northbridge.studio
+              {BRAND_DOMAIN}
             </div>
             <CheckCircle2 className="h-3 w-3 text-emerald-500" />
           </div>

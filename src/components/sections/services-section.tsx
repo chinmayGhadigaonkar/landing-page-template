@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Check,
@@ -42,8 +42,34 @@ const AVATAR_COLORS = [
   "#4338ca",
 ];
 
+const BRAND_DOMAIN = siteConfig.brand.email.split("@")[1] ?? "example.com";
+const CONTACT_INITIAL = siteConfig.brand.contactName.slice(0, 1).toUpperCase();
+const CONTACT_INITIALS = siteConfig.brand.contactName.slice(0, 2).toUpperCase();
+
+const PREVIEW_TABS = [
+  { id: "live", label: "Live Site" },
+  { id: "design", label: "Design" },
+] as const;
+
 function BrowserPreviewScene() {
   const [activeTab, setActiveTab] = useState<"live" | "design">("live");
+  const tabRefs = useRef<Record<"live" | "design", HTMLButtonElement | null>>({
+    live: null,
+    design: null,
+  });
+
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const delta = event.key === "ArrowRight" ? 1 : -1;
+    const nextIndex = (currentIndex + delta + PREVIEW_TABS.length) % PREVIEW_TABS.length;
+    const nextTab = PREVIEW_TABS[nextIndex];
+    setActiveTab(nextTab.id);
+    tabRefs.current[nextTab.id]?.focus();
+  };
 
   return (
     <div className="flex h-full w-full flex-col justify-end bg-gradient-to-b from-neutral-50/80 to-neutral-100/70 px-4 pt-5 sm:px-6">
@@ -61,21 +87,23 @@ function BrowserPreviewScene() {
             aria-label="Browser preview mode"
             className="inline-flex items-center rounded-md border border-neutral-200/90 bg-neutral-100 p-0.5"
           >
-            {(
-              [
-                { id: "live", label: "Live Site" },
-                { id: "design", label: "Design" },
-              ] as const
-            ).map((tab) => {
+            {PREVIEW_TABS.map((tab, index) => {
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[tab.id] = el;
+                  }}
+                  id={`services-tab-${tab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls={`services-panel-${tab.id}`}
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative rounded-[4px] px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
+                  className={`relative rounded-[4px] px-2.5 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] ${
                     isActive
                       ? "text-neutral-900"
                       : "text-neutral-500 hover:text-neutral-800"
@@ -96,7 +124,7 @@ function BrowserPreviewScene() {
 
           <div className="hidden items-center gap-1 rounded border border-neutral-200/70 bg-white px-2 py-0.5 text-[10px] font-mono text-neutral-400 sm:flex">
             <Globe className="h-2.5 w-2.5" />
-            <span>northbridge.studio</span>
+            <span>{BRAND_DOMAIN}</span>
           </div>
         </div>
 
@@ -106,6 +134,9 @@ function BrowserPreviewScene() {
             {activeTab === "live" ? (
               <motion.div
                 key="live"
+                id="services-panel-live"
+                role="tabpanel"
+                aria-labelledby="services-tab-live"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -117,7 +148,7 @@ function BrowserPreviewScene() {
                   <div className="flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-sm bg-[var(--primary-color)]" />
                     <span className="text-[11px] font-semibold tracking-tight text-neutral-900">
-                      Northbridge
+                      {siteConfig.brand.wordmark}
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 text-[9px] text-neutral-500">
@@ -160,6 +191,9 @@ function BrowserPreviewScene() {
             ) : (
               <motion.div
                 key="design"
+                id="services-panel-design"
+                role="tabpanel"
+                aria-labelledby="services-tab-design"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -267,12 +301,12 @@ function NotificationPhoneScene() {
             className="relative z-30 flex items-start gap-2.5 rounded-xl border border-white/15 bg-white/95 p-2.5 shadow-md backdrop-blur"
           >
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--primary-color)] text-[10px] font-bold text-white">
-              M
+              {CONTACT_INITIAL}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <p className="truncate text-[11px] font-semibold text-neutral-900">
-                  Maya: Pushed to prod
+                  {siteConfig.brand.contactName}: Pushed to prod
                 </p>
                 <span className="shrink-0 text-[9px] text-neutral-400">now</span>
               </div>
@@ -302,7 +336,7 @@ function NotificationPhoneScene() {
                 <span className="shrink-0 text-[9px] text-neutral-400">2m</span>
               </div>
               <p className="truncate text-[10px] text-neutral-500">
-                northbridge.studio • Lighthouse 99
+                {BRAND_DOMAIN} • Lighthouse 99
               </p>
             </div>
           </motion.div>
@@ -365,7 +399,7 @@ function AiSeoPromptScene() {
           </div>
           <p className="text-[11px] leading-relaxed text-neutral-600">
             <span className="font-semibold text-neutral-900">
-              Northbridge Studio
+              {siteConfig.brand.name}
             </span>{" "}
             ships fixed-scope marketing sites in 1–4 weeks with crisp hierarchy,
             semantic SEO markup, and clean Next.js code.
@@ -373,7 +407,7 @@ function AiSeoPromptScene() {
 
           {/* Source citation pills */}
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-            {["northbridge.studio", "kestrel.audio", "boreal.dev"].map(
+            {[BRAND_DOMAIN, "kestrel.audio", "boreal.dev"].map(
               (source) => (
                 <span
                   key={source}
@@ -404,7 +438,7 @@ function VideoCallScene() {
           <div className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-medium backdrop-blur">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                ended ? "bg-neutral-400" : "animate-pulse bg-emerald-400"
+                ended ? "bg-neutral-400" : "animate-pulse bg-emerald-400 motion-reduce:animate-none"
               }`}
             />
             <span>{ended ? "Ended" : "Live • 04:12"}</span>
@@ -453,12 +487,12 @@ function VideoCallScene() {
                   className="absolute inset-0 rounded-full bg-[var(--primary-color)]/25 ring-1 ring-[var(--primary-color)]/40"
                 />
                 <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[var(--primary-color)] font-display text-sm font-semibold text-white shadow-inner">
-                  ML
+                  {CONTACT_INITIALS}
                 </div>
               </div>
               <div className="text-center">
                 <p className="text-[11px] font-medium text-white">
-                  Maya Lin — Northbridge
+                  {siteConfig.brand.contactName} — {siteConfig.brand.wordmark}
                 </p>
                 <p className="text-[9px] text-neutral-400">
                   Design &amp; scope kickoff

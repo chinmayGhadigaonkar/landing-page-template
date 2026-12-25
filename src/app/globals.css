@@ -57,8 +57,13 @@
   --color-surface: var(--surface-color);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   overflow-x: clip;
   background-color: var(--surface-color);
   color: var(--foreground-color);
@@ -74,7 +79,9 @@ body {
 }
 
 /* Diagonal hatch patterns matching architectural frame motif */
-.hatch-pattern {
+.hatch-pattern,
+.hatch-gutter,
+.hatch-divider {
   background-image: repeating-linear-gradient(
     315deg,
     var(--pattern-fg) 0,
@@ -96,26 +103,7 @@ body {
   background-size: 10px 10px;
 }
 
-.hatch-gutter {
-  --pattern-fg: rgb(3 7 18 / 0.045);
-  background-image: repeating-linear-gradient(
-    315deg,
-    var(--pattern-fg) 0,
-    var(--pattern-fg) 1px,
-    transparent 0,
-    transparent 50%
-  );
-  background-size: 10px 10px;
-}
-
+.hatch-gutter,
 .hatch-divider {
   --pattern-fg: rgb(3 7 18 / 0.045);
-  background-image: repeating-linear-gradient(
-    315deg,
-    var(--pattern-fg) 0,
-    var(--pattern-fg) 1px,
-    transparent 0,
-    transparent 50%
-  );
-  background-size: 10px 10px;
 }
