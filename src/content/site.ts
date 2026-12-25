@@ -113,7 +113,7 @@ export const siteConfig = {
       "We partner with product teams and founders to craft custom marketing sites with sharp hierarchy, calm motion, and production-ready code.",
     primaryCta: "Talk to Maya",
     secondaryCta: "Explore our work",
-    imageSrc: "/images/hero-alpine.png",
+    imageSrc: "/images/hero-alpine.jpg",
     imageAlt: "Misty alpine mountain ridge at first light fading into soft neutral sky",
   },
   clientsLabel: "Selected teams we've partnered with",
@@ -171,7 +171,7 @@ export const siteConfig = {
         client: "Kestrel Audio",
         category: "Product Launch",
         year: "2026",
-        image: "/images/work-1.png",
+        image: "/images/work-1.jpg",
         imageAlt: "Kestrel Audio minimalist hardware launch website preview",
         summary:
           "A calm, high-contrast marketing site for Kestrel's reference desktop monitors with interactive acoustic specs.",
@@ -191,7 +191,7 @@ export const siteConfig = {
         client: "Boreal Cloud",
         category: "Web Platform",
         year: "2026",
-        image: "/images/work-2.png",
+        image: "/images/work-2.jpg",
         imageAlt: "Boreal Cloud developer platform web interface preview",
         summary:
           "A complete visual repositioning and multi-page documentation hub for a distributed compute startup.",
@@ -211,7 +211,7 @@ export const siteConfig = {
         client: "Cairn Labs",
         category: "One Pager",
         year: "2025",
-        image: "/images/work-3.png",
+        image: "/images/work-3.jpg",
         imageAlt: "Cairn Labs Series A landing page design showcase",
         summary:
           "A focused launch page shipped in ten days ahead of Cairn's Series A announcement and enterprise outbound push.",
@@ -231,7 +231,7 @@ export const siteConfig = {
         client: "Sable Studio",
         category: "Company Site",
         year: "2025",
-        image: "/images/work-4.png",
+        image: "/images/work-4.jpg",
         imageAlt: "Sable Studio editorial website layout preview",
         summary:
           "A typography-first studio showcase and template storefront built for effortless content updates.",
