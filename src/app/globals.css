@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --primary-color: #2667ff;
+  --secondary-color: #3f8efc;
+  --tertiary-color: #2176ff;
+  --foreground-color: #262626;
+  --surface-color: #fafafa;
+  --pattern-fg: rgb(3 7 18 / 0.05);
+  --display-font: var(--font-geist), "Geist", system-ui, sans-serif;
+  --body-font: var(--font-inter), "Inter", system-ui, sans-serif;
+  --mono-font: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+}
+
+/* Accent presets controlled by Floating Theme Switcher */
+:root[data-accent="cobalt"] {
+  --primary-color: #2667ff;
+  --secondary-color: #3f8efc;
+  --tertiary-color: #2176ff;
+}
+
+:root[data-accent="emerald"] {
+  --primary-color: #059669;
+  --secondary-color: #10b981;
+  --tertiary-color: #047857;
+}
+
+:root[data-accent="amber"] {
+  --primary-color: #ea580c;
+  --secondary-color: #f97316;
+  --tertiary-color: #c2410c;
+}
+
+:root[data-accent="ink"] {
+  --primary-color: #171717;
+  --secondary-color: #404040;
+  --tertiary-color: #0a0a0a;
+}
+
+/* Display font presets controlled by Floating Theme Switcher */
+:root[data-display-font="geist"] {
+  --display-font: var(--font-geist), "Geist", system-ui, sans-serif;
+}
+
+:root[data-display-font="schibsted"] {
+  --display-font: var(--font-schibsted-grotesk), "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-display: var(--display-font);
+  --font-body: var(--body-font);
+  --font-mono: var(--mono-font);
+  --color-primary: var(--primary-color);
+  --color-secondary: var(--secondary-color);
+  --color-tertiary: var(--tertiary-color);
+  --color-foreground: var(--foreground-color);
+  --color-surface: var(--surface-color);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--surface-color);
+  color: var(--foreground-color);
+}
+
+body {
+  overflow-x: clip;
+  font-family: var(--body-font);
+  background-color: var(--surface-color);
+  color: var(--foreground-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Diagonal hatch patterns matching architectural frame motif */
+.hatch-pattern {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.hatch-pattern-reverse {
+  background-image: repeating-linear-gradient(
+    -315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.hatch-gutter {
+  --pattern-fg: rgb(3 7 18 / 0.045);
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.hatch-divider {
+  --pattern-fg: rgb(3 7 18 / 0.045);
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
