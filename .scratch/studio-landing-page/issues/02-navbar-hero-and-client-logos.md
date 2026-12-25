@@ -4,11 +4,11 @@
 
 **Blocked by:** 01: App scaffold, design system, and Architectural Frame
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Floating top navigation bar renders cleanly over the hero on desktop and opens/closes an accessible mobile drawer on narrow viewports.
-- [ ] Alpine hero background image is served locally (no external CDN hotlinking) and smoothly fades into the neutral page background.
-- [ ] Hero headline renders the **Highlight Phrase** inside a solid block using the active accent token (updates live with the **Floating Theme Switcher**).
-- [ ] Hero background exhibits subtle scroll-linked parallax and respects `prefers-reduced-motion`.
-- [ ] Primary and secondary hero CTAs render with proper interactive targets (`Talk to Ava` and `Explore our work` scrolling to `#work`).
-- [ ] Four fictional monochrome client marks render with name and category subtitle without third-party trademarks.
+- [x] Floating top navigation bar renders cleanly over the hero on desktop and opens/closes an accessible mobile drawer on narrow viewports.
+- [x] Alpine hero background image is served locally (no external CDN hotlinking) and smoothly fades into the neutral page background.
+- [x] Hero headline renders the **Highlight Phrase** inside a solid block using the active accent token (updates live with the **Floating Theme Switcher**).
+- [x] Hero background exhibits subtle scroll-linked parallax and respects `prefers-reduced-motion`.
+- [x] Primary and secondary hero CTAs render with proper interactive targets (`Talk to Maya` and `Explore our work` scrolling to `#work`).
+- [x] Four fictional monochrome client marks render with name and category subtitle without third-party trademarks.
