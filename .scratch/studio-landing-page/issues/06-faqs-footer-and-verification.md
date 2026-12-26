@@ -4,10 +4,10 @@
 
 **Blocked by:** 02: Floating Navbar, alpine Hero with parallax, and client mark row, 03: Process 2x2 bento with interactive Mocked UI Scenes, 04: Work showcase with Case Study Preview modal and Testimonials, 05: Services bento, capability grid, Pricing, and Inquiry Modal
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] All 6 FAQ items toggle expanded/collapsed smoothly with keyboard support and accurate `aria-expanded` attributes; only the first item starts open.
-- [ ] `#contact` closing CTA buttons and navbar/hero/FAQ inquiry triggers all open the unified **Inquiry Modal**.
-- [ ] Footer displays brand mark, tagline, grouped link columns, social icons, copyright, and copy-email trigger with toast confirmation.
-- [ ] TypeScript check and Next.js production build succeed with zero errors.
-- [ ] Desktop and mobile browser verification confirm all 9 sections, zero console/hydration errors, zero broken local images, zero horizontal overflow, working **Floating Theme Switcher** persistence, working **Case Study Preview** and **Inquiry Modal** flows, and interactive **Mocked UI Scenes**.
+- [x] All 6 FAQ items toggle expanded/collapsed smoothly with keyboard support and accurate `aria-expanded` attributes; only the first item starts open.
+- [x] `#contact` closing CTA buttons and navbar/hero/FAQ inquiry triggers all open the unified **Inquiry Modal**.
+- [x] Footer displays brand mark, tagline, grouped link columns, social icons, copyright, and copy-email trigger with toast confirmation.
+- [x] TypeScript check and Next.js production build succeed with zero errors.
+- [x] Desktop and mobile browser verification confirm all 9 sections, zero console/hydration errors, zero broken local images, zero horizontal overflow, working **Floating Theme Switcher** persistence, working **Case Study Preview** and **Inquiry Modal** flows, and interactive **Mocked UI Scenes**.

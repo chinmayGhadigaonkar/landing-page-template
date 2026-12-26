@@ -4,11 +4,11 @@
 
 **Blocked by:** 01: App scaffold, design system, and Architectural Frame
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `#process` renders a responsive 2×2 bento grid (stacking cleanly on mobile) framed by dotted/dashed dividers.
-- [ ] Card 1 (Designing) renders a sharp Figma-inspired canvas scene with artboards and a floating collaborator cursor.
-- [ ] Card 2 (Development) renders a crisp minimal device/laptop site preview.
-- [ ] Card 3 (Microinteractions) includes an interactive slider that visibly adjusts spring/motion feedback.
-- [ ] Card 4 (Communication) lets the visitor type into the `#daily-updates` composer and submit a message that appears in the thread.
-- [ ] All four cards adapt seamlessly when the accent preset or display font changes via the **Floating Theme Switcher**.
+- [x] `#process` renders a responsive 2×2 bento grid (stacking cleanly on mobile) framed by dotted/dashed dividers.
+- [x] Card 1 (Designing) renders a sharp Figma-inspired canvas scene with artboards and a floating collaborator cursor.
+- [x] Card 2 (Development) renders a crisp minimal device/laptop site preview.
+- [x] Card 3 (Microinteractions) includes an interactive slider that visibly adjusts spring/motion feedback.
+- [x] Card 4 (Communication) lets the visitor type into the `#daily-updates` composer and submit a message that appears in the thread.
+- [x] All four cards adapt seamlessly when the accent preset or display font changes via the **Floating Theme Switcher**.

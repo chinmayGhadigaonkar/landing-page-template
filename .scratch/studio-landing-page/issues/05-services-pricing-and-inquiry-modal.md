@@ -4,12 +4,12 @@
 
 **Blocked by:** 01: App scaffold, design system, and Architectural Frame
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `#services` mini-browser **Mocked UI Scene** lets visitors interactively switch between at least two tabs (`Live Site` / `Design`).
-- [ ] Notification stack, AI/SEO prompt card, and video-call **Mocked UI Scenes** render crisply as React/Tailwind components with subtle motion/hover states.
-- [ ] Full-width banner and 6-item capability grid render cleanly on desktop and mobile.
-- [ ] `#pricing` displays both **Studio Packages** side by side on desktop (stacked on mobile), with the featured tier background and **Highlight Phrase** synced to the active accent color.
-- [ ] Clicking either **Studio Package** CTA opens the **Inquiry Modal** with that package pre-selected; clicking `Custom work` opens it with a custom-scope option.
-- [ ] **Inquiry Modal** validates required fields client-side, displays a confirmation message on submit, and closes cleanly via button, backdrop, or `Escape`.
-- [ ] Pricing email button copies the studio email to clipboard and triggers toast confirmation.
+- [x] `#services` mini-browser **Mocked UI Scene** lets visitors interactively switch between at least two tabs (`Live Site` / `Design`).
+- [x] Notification stack, AI/SEO prompt card, and video-call **Mocked UI Scenes** render crisply as React/Tailwind components with subtle motion/hover states.
+- [x] Full-width banner and 6-item capability grid render cleanly on desktop and mobile.
+- [x] `#pricing` displays both **Studio Packages** side by side on desktop (stacked on mobile), with the featured tier background and **Highlight Phrase** synced to the active accent color.
+- [x] Clicking either **Studio Package** CTA opens the **Inquiry Modal** with that package pre-selected; clicking `Custom work` opens it with a custom-scope option.
+- [x] **Inquiry Modal** validates required fields client-side, displays a confirmation message on submit, and closes cleanly via button, backdrop, or `Escape`.
+- [x] Pricing email button copies the studio email to clipboard and triggers toast confirmation.

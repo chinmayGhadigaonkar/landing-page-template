@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --primary-color: #2667ff;
+  --secondary-color: #3f8efc;
+  --tertiary-color: #2176ff;
+  --foreground-color: #262626;
+  --surface-color: #fafafa;
+  --pattern-fg: rgb(3 7 18 / 0.05);
+  --display-font: var(--font-geist), "Geist", system-ui, sans-serif;
+  --body-font: var(--font-inter), "Inter", system-ui, sans-serif;
+  --mono-font: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+}
+
+/* Accent presets controlled by Floating Theme Switcher */
+:root[data-accent="cobalt"] {
+  --primary-color: #2667ff;
+  --secondary-color: #3f8efc;
+  --tertiary-color: #2176ff;
+}
+
+:root[data-accent="emerald"] {
+  --primary-color: #059669;
+  --secondary-color: #10b981;
+  --tertiary-color: #047857;
+}
+
+:root[data-accent="amber"] {
+  --primary-color: #ea580c;
+  --secondary-color: #f97316;
+  --tertiary-color: #c2410c;
+}
+
+:root[data-accent="ink"] {
+  --primary-color: #171717;
+  --secondary-color: #404040;
+  --tertiary-color: #0a0a0a;
+}
+
+/* Display font presets controlled by Floating Theme Switcher */
+:root[data-display-font="geist"] {
+  --display-font: var(--font-geist), "Geist", system-ui, sans-serif;
+}
+
+:root[data-display-font="schibsted"] {
+  --display-font: var(--font-schibsted-grotesk), "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-display: var(--display-font);
+  --font-body: var(--body-font);
+  --font-mono: var(--mono-font);
+  --color-primary: var(--primary-color);
+  --color-secondary: var(--secondary-color);
+  --color-tertiary: var(--tertiary-color);
+  --color-foreground: var(--foreground-color);
+  --color-surface: var(--surface-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  overflow-x: clip;
+  background-color: var(--surface-color);
+  color: var(--foreground-color);
+}
+
+body {
+  overflow-x: clip;
+  font-family: var(--body-font);
+  background-color: var(--surface-color);
+  color: var(--foreground-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Diagonal hatch patterns matching architectural frame motif */
+.hatch-pattern,
+.hatch-gutter,
+.hatch-divider {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.hatch-pattern-reverse {
+  background-image: repeating-linear-gradient(
+    -315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.hatch-gutter,
+.hatch-divider {
+  --pattern-fg: rgb(3 7 18 / 0.045);
+}
+
+/* Signature Aceternity-matched tactile button & elevation system */
+.btn-primary {
+  background-image: linear-gradient(
+    to bottom,
+    var(--tertiary-color),
+    var(--primary-color)
+  );
+  color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 0 10px 0 rgba(255, 255, 255, 0.2),
+    0 2px 10px -2px color-mix(in srgb, var(--primary-color) 42%, transparent);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 22px 0 rgba(255, 255, 255, 0.4),
+    0 8px 22px -6px color-mix(in srgb, var(--primary-color) 52%, transparent);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  filter: brightness(0.97);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #171717;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.1),
+    0 1px 3px 0 rgba(0, 0, 0, 0.08),
+    0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary:hover {
+  background-color: #fafafa;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 4px 12px -2px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+  background-color: #f5f5f5;
+}
+
+.scene-card-elevated {
+  box-shadow:
+    0 24px 40px -20px rgba(38, 38, 43, 0.28),
+    0 10px 24px 0 rgba(38, 38, 43, 0.06),
+    0 1px 1px 0 rgba(38, 38, 43, 0.14),
+    0 0 0 1px rgba(38, 38, 43, 0.05),
+    0 8px 14px -10px rgba(38, 38, 43, 0.35);
+}
+
+.bottom-blur-mask {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.55) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to top, black 25%, transparent 100%);
+  mask-image: linear-gradient(to top, black 25%, transparent 100%);
+}
