@@ -23,21 +23,21 @@ export function PricingSection() {
         </h2>
       </div>
 
-      {/* Edge-to-edge zero-gap split 2-column Studio Packages */}
-      <div className="grid w-full grid-cols-1 border-y border-dotted border-neutral-300/90 md:grid-cols-2">
+      {/* Zero-gap split 2-column Studio Packages with flush bottom gradient CTA bars */}
+      <div className="grid w-full grid-cols-1 overflow-hidden border-y border-neutral-200/80 md:grid-cols-2">
         {pricing.packages.map((pkg) => {
           const isFeatured = Boolean(pkg.featured);
 
           return (
             <div
               key={pkg.id}
-              className={`flex flex-col justify-between p-7 transition-colors duration-200 sm:p-10 md:p-12 ${
+              className={`flex flex-col justify-between transition-colors duration-200 ${
                 isFeatured
-                  ? "bg-[var(--primary-color)] text-white"
+                  ? "bg-gradient-to-b from-[var(--tertiary-color)] to-[var(--primary-color)] text-white"
                   : "border-b border-dotted border-neutral-300/90 bg-white text-neutral-900 md:border-b-0 md:border-r"
               }`}
             >
-              <div>
+              <div className="p-7 sm:p-10 md:p-12">
                 <div className="flex items-center justify-between gap-3">
                   <h3
                     className={`font-display text-xl font-semibold tracking-tight ${
@@ -48,7 +48,7 @@ export function PricingSection() {
                   </h3>
 
                   {pkg.badge && (
-                    <span className="inline-flex items-center rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white">
+                    <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white ring-1 ring-white/25">
                       {pkg.badge}
                     </span>
                   )}
@@ -94,7 +94,7 @@ export function PricingSection() {
                           className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
                             isFeatured
                               ? "bg-white/20 text-white"
-                              : "bg-[var(--primary-color)]/10 text-[var(--primary-color)]"
+                              : "bg-[var(--primary-color)]/12 text-[var(--primary-color)]"
                           }`}
                         >
                           <Check className="h-2.5 w-2.5 stroke-[3]" />
@@ -124,20 +124,18 @@ export function PricingSection() {
                 </ul>
               </div>
 
-              <div className="mt-9">
-                <button
-                  type="button"
-                  onClick={() => openInquiry(pkg.name)}
-                  className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    isFeatured
-                      ? "bg-white text-[var(--primary-color)] shadow-sm hover:bg-neutral-50 focus-visible:outline-white"
-                      : "bg-[var(--primary-color)] text-white shadow-sm hover:brightness-95 focus-visible:outline-[var(--primary-color)]"
-                  }`}
-                >
-                  <span>{pkg.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
+              {/* Flush bottom full-width tactile CTA bar matching reference */}
+              <button
+                type="button"
+                onClick={() => openInquiry(pkg.name)}
+                className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 border-t px-4 py-4 font-display text-sm font-medium transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset ${
+                  isFeatured
+                    ? "border-white/20 bg-white/12 text-white shadow-[inset_0_0_12px_rgba(255,255,255,0.12)] hover:bg-white/20 hover:shadow-[inset_0_0_24px_rgba(255,255,255,0.28)] focus-visible:ring-white"
+                    : "border-transparent bg-gradient-to-b from-[var(--tertiary-color)] to-[var(--primary-color)] text-white shadow-[inset_0_0_10px_rgba(255,255,255,0.2)] hover:shadow-[inset_0_0_22px_rgba(255,255,255,0.4)] focus-visible:ring-white"
+                }`}
+              >
+                <span>{pkg.ctaLabel}</span>
+              </button>
             </div>
           );
         })}
@@ -146,34 +144,32 @@ export function PricingSection() {
       {/* Assurance note & quick actions */}
       <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center gap-2.5 px-5 text-center sm:px-8">
         <p className="text-xs text-neutral-500 sm:text-sm">{pricing.footerNote}</p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
           <button
             type="button"
             onClick={() => openInquiry()}
-            className="cursor-pointer text-xs font-medium text-[var(--primary-color)] underline decoration-[var(--primary-color)]/30 underline-offset-4 transition-colors hover:decoration-[var(--primary-color)] sm:text-sm"
+            className="cursor-pointer font-medium text-[var(--primary-color)] underline decoration-[var(--primary-color)]/30 underline-offset-4 transition-colors hover:decoration-[var(--primary-color)]"
           >
             {pricing.scheduleLabel}
           </button>
-          <span className="text-neutral-300" aria-hidden="true">
-            •
-          </span>
+          <span className="text-neutral-400">or email us at</span>
           <button
             type="button"
             onClick={() => copyEmail(brand.email)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-50"
+            className="inline-flex cursor-pointer items-center gap-1 font-medium text-[var(--primary-color)] underline decoration-[var(--primary-color)]/30 underline-offset-4 transition-colors hover:decoration-[var(--primary-color)]"
           >
-            {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-600" />
-            ) : (
-              <Copy className="h-3.5 w-3.5 text-neutral-400" />
-            )}
             <span>{brand.email}</span>
+            {copied ? (
+              <Check className="h-3.5 w-3.5" />
+            ) : (
+              <Copy className="h-3.5 w-3.5 opacity-70" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Edge-to-edge Custom work strip */}
-      <div className="mt-10 flex w-full flex-col items-start justify-between gap-5 border-y border-dotted border-neutral-300/90 bg-neutral-50/50 px-6 py-7 sm:flex-row sm:items-center sm:px-10 md:px-12">
+      <div className="mt-10 flex w-full flex-col items-start justify-between gap-5 border-y border-dotted border-neutral-300/90 bg-neutral-50/40 px-6 py-7 sm:flex-row sm:items-center sm:px-10 md:px-12">
         <div className="max-w-xl space-y-1.5">
           <h3 className="font-display text-lg font-semibold tracking-tight text-neutral-900">
             {pricing.customWork.title}
@@ -198,7 +194,7 @@ export function PricingSection() {
         <button
           type="button"
           onClick={() => openInquiry("Custom work")}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-[var(--primary-color)] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-color)]"
+          className="btn-primary inline-flex shrink-0 cursor-pointer items-center gap-2 px-4 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
         >
           <span>{pricing.customWork.ctaLabel}</span>
           <ArrowRight className="h-4 w-4" />

@@ -103,93 +103,79 @@ export function WorkSection() {
           id="work-heading"
           className="mx-auto max-w-lg font-display text-2xl font-semibold leading-[1.2] tracking-tight text-balance text-neutral-900 sm:text-3xl"
         >
-          {siteConfig.work.heading}
+          We&apos;ve worked with some of the{" "}
+          <span className="text-[var(--primary-color)] transition-colors duration-200">
+            best teams
+          </span>{" "}
+          around the world.
         </h2>
       </div>
 
-      {/* Centered spotlight filmstrip gallery */}
-      <div className="relative mt-10 px-4 sm:mt-12 sm:px-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-4 md:gap-5">
-          {/* Left receding preview (desktop) */}
-          <button
-            type="button"
-            onClick={() => setActiveIndex(prevIndex)}
-            aria-label={`Show previous project: ${prevItem.title}`}
-            className="group relative hidden w-[26%] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 opacity-75 transition-all duration-300 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] md:block"
-          >
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={prevItem.image}
-                alt={prevItem.imageAlt}
-                fill
-                sizes="26vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-white/55 via-white/10 to-transparent"
-              />
-            </div>
-          </button>
-
-          {/* Center active spotlight card */}
-          <div className="relative w-full max-w-[600px] shrink-0 md:w-[54%]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeItem.id}
-                initial={{ opacity: 0, scale: 0.97, y: 8 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              >
+      {/* Full-width edge-to-edge filmstrip behind elevated floating center card */}
+      <div className="relative mt-10 sm:mt-12">
+        <div className="relative flex min-h-[260px] w-full items-center justify-center py-12 sm:min-h-[340px] md:min-h-[390px] md:py-20">
+          {/* Background horizontal preview strip (clips horizontally only) */}
+          <div className="flex w-full items-center gap-3 overflow-hidden px-2 md:gap-4 md:px-0">
+            {[...items, ...items.slice(0, 1)].slice(0, 5).map((item, idx) => {
+              const targetIdx = idx % total;
+              return (
                 <button
+                  key={`${item.id}-${idx}`}
                   type="button"
-                  onClick={(event) => openCaseStudy(activeItem, event.currentTarget)}
-                  aria-label={`Open case study for ${activeItem.client}: ${activeItem.title}`}
-                  className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl border border-neutral-200/90 bg-neutral-950/5 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.38)] transition-shadow duration-300 hover:shadow-[0_28px_68px_-24px_rgba(15,23,42,0.46)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+                  onClick={() => setActiveIndex(targetIdx)}
+                  aria-label={`Focus project: ${item.title}`}
+                  className="group relative aspect-[16/10] w-1/3 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-neutral-200/80 bg-neutral-100 opacity-75 transition-all duration-300 hover:opacity-100 active:scale-[0.98] md:flex-1 md:w-auto"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
-                    <Image
-                      src={activeItem.image}
-                      alt={activeItem.imageAlt}
-                      fill
-                      priority
-                      sizes="(min-width: 768px) 600px, 100vw"
-                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/60 bg-white/90 text-neutral-800 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:border-[var(--primary-color)] group-hover:bg-[var(--primary-color)] group-hover:text-white"
-                    >
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    sizes="(min-width: 768px) 22vw, 35vw"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
                 </button>
-              </motion.div>
-            </AnimatePresence>
+              );
+            })}
           </div>
 
-          {/* Right receding preview (desktop) */}
-          <button
-            type="button"
-            onClick={() => setActiveIndex(nextIndex)}
-            aria-label={`Show next project: ${nextItem.title}`}
-            className="group relative hidden w-[26%] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-100 opacity-75 transition-all duration-300 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] md:block"
-          >
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={nextItem.image}
-                alt={nextItem.imageAlt}
-                fill
-                sizes="26vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-l from-white/55 via-white/10 to-transparent"
-              />
+          {/* Center floating spotlight card hovering proud above the filmstrip */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+            <div className="pointer-events-auto w-full max-w-[560px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeItem.id}
+                  initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.98, y: -6 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                >
+                  <button
+                    type="button"
+                    onClick={(event) => openCaseStudy(activeItem, event.currentTarget)}
+                    aria-label={`Open case study for ${activeItem.client}: ${activeItem.title}`}
+                    className="scene-card-elevated group relative block w-full cursor-pointer overflow-hidden rounded-2xl bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
+                      <Image
+                        src={activeItem.image}
+                        alt={activeItem.imageAlt}
+                        fill
+                        priority
+                        sizes="(min-width: 768px) 560px, 95vw"
+                        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/60 bg-white/90 text-neutral-800 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:border-[var(--primary-color)] group-hover:bg-[var(--primary-color)] group-hover:text-white"
+                      >
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </button>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </button>
+          </div>
         </div>
 
         {/* Compact caption + minimal carousel controls */}

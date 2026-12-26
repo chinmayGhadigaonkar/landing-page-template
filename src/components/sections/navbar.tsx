@@ -33,11 +33,11 @@ export function Navbar() {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 md:top-8">
+    <header className="pointer-events-none absolute inset-x-0 top-4 z-40 px-4 md:top-8">
       <div className="pointer-events-auto mx-auto max-w-3xl">
         <nav
           aria-label="Primary navigation"
-          className="flex items-stretch justify-between rounded-lg border border-dotted border-neutral-300 bg-white/85 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-md"
+          className="flex items-stretch justify-between rounded-xl border border-dotted border-neutral-300 bg-white/90 shadow-[0_8px_30px_rgb(0,0,0,0.05)] backdrop-blur-md"
         >
           {/* Left compartment: brand wordmark */}
           <div className="flex items-center px-4 py-2.5 sm:px-5">
@@ -77,7 +77,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleInquiryClick}
-              className="hidden cursor-pointer items-center justify-center rounded-md bg-[var(--primary-color)] px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 md:inline-flex"
+              className="btn-primary hidden cursor-pointer items-center justify-center rounded-xl px-4 py-1.5 font-display text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 md:inline-flex"
             >
               {siteConfig.nav.ctaLabel}
             </button>
@@ -129,7 +129,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleInquiryClick}
-                  className="inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-[var(--primary-color)] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+                  className="btn-primary inline-flex w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
                 >
                   {siteConfig.nav.ctaLabel}
                 </button>

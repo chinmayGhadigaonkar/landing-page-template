@@ -578,17 +578,17 @@ export function ServicesSection() {
         </h2>
       </div>
 
-      {/* 2x2 Bento Grid of Mocked UI Scenes */}
+      {/* 2x2 Bento Grid of Mocked UI Scenes matching reference soft-gray cards */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         {services.bentoCards.map((card) => (
           <article
             key={card.id}
-            className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200/90 bg-white transition-colors duration-200 hover:border-neutral-300"
+            className="group flex flex-col overflow-hidden rounded-2xl bg-neutral-100/85 ring-1 ring-black/[0.06] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.22)] hover:ring-black/10 active:scale-[0.99]"
           >
-            <div className="h-[245px] w-full overflow-hidden border-b border-neutral-100 sm:h-[260px]">
+            <div className="h-[245px] w-full overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 sm:h-[265px]">
               {sceneById[card.id]}
             </div>
-            <div className="flex flex-col gap-1.5 p-5 sm:p-6">
+            <div className="flex flex-col gap-1.5 px-6 pb-6 pt-3">
               <h3 className="font-display text-base font-semibold tracking-tight text-neutral-900 sm:text-lg">
                 {card.title}
               </h3>
@@ -601,7 +601,7 @@ export function ServicesSection() {
       </div>
 
       {/* Full-width capability banner */}
-      <div className="mt-4 flex flex-col items-start justify-between gap-6 rounded-xl border border-neutral-200/90 bg-neutral-50/70 p-6 sm:flex-row sm:items-center sm:p-8 md:mt-5">
+      <div className="mt-4 flex flex-col items-start justify-between gap-6 rounded-2xl bg-neutral-100/85 p-6 ring-1 ring-black/[0.06] transition-all duration-200 hover:bg-neutral-100 hover:ring-black/10 sm:flex-row sm:items-center sm:p-8 md:mt-5">
         <div className="max-w-lg space-y-1.5">
           <h3 className="font-display text-lg font-semibold tracking-tight text-neutral-900 sm:text-xl">
             {services.banner.title}
@@ -617,7 +617,7 @@ export function ServicesSection() {
               <span
                 key={initials}
                 style={{ backgroundColor: AVATAR_COLORS[idx % AVATAR_COLORS.length] }}
-                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[11px] font-semibold text-white shadow-xs"
+                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[11px] font-semibold text-white shadow-xs transition-transform duration-200 hover:-translate-y-1 hover:scale-105"
               >
                 {initials}
               </span>
@@ -634,8 +634,8 @@ export function ServicesSection() {
         {services.capabilities.map((capability) => {
           const Icon = CAPABILITY_ICONS[capability.icon];
           return (
-            <div key={capability.id} className="flex flex-col gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-600">
+            <div key={capability.id} className="group flex flex-col gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-600 transition-all duration-200 group-hover:scale-105 group-hover:text-[var(--primary-color)]">
                 <Icon className="h-[18px] w-[18px]" />
               </div>
               <h4 className="font-display text-sm font-semibold tracking-tight text-neutral-900 sm:text-[15px]">

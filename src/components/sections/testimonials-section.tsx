@@ -12,11 +12,11 @@ export function SpotlightSection() {
     <section
       id="spotlight"
       aria-label="Client spotlight"
-      className="relative scroll-mt-24 border-b border-dotted border-neutral-300/80 bg-white px-5 py-12 sm:px-8 lg:px-0 lg:py-10"
+      className="relative scroll-mt-24 bg-white px-2 pt-8 pb-2 sm:px-3"
     >
-      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-0">
-        {/* Left stacked supporting quotes */}
-        <div className="flex flex-col divide-y divide-dotted divide-neutral-300/80 lg:border-r lg:border-dotted lg:border-neutral-300/80">
+      <div className="grid grid-cols-1 items-stretch gap-2 lg:grid-cols-3">
+        {/* Left stacked supporting cards */}
+        <div className="flex flex-col gap-2">
           {leftQuotes.map((item, index) => (
             <motion.figure
               key={item.id}
@@ -24,15 +24,15 @@ export function SpotlightSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-1 flex-col justify-between p-5 sm:p-7"
+              className="flex flex-1 flex-col justify-between rounded-xl bg-white p-6 ring-1 ring-black/[0.08] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-black/15 active:scale-[0.99]"
             >
-              <blockquote className="text-[14px] leading-relaxed text-neutral-700">
-                &ldquo;{item.quote}&rdquo;
+              <blockquote className="text-[14px] leading-relaxed text-neutral-800">
+                {item.quote}
               </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
+              <figcaption className="mt-8 flex items-center gap-3">
                 <div
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-semibold tracking-tight text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-semibold tracking-tight text-white shadow-xs"
                   style={{ backgroundColor: item.avatarBg }}
                 >
                   {item.initials}
@@ -42,7 +42,7 @@ export function SpotlightSection() {
                     {item.author}
                   </div>
                   <div className="truncate text-[11px] text-neutral-500">
-                    {item.role}, {item.company}
+                    {item.role} at {item.company}
                   </div>
                 </div>
               </figcaption>
@@ -50,30 +50,38 @@ export function SpotlightSection() {
           ))}
         </div>
 
-        {/* Center elevated accent featured quote (matching reference Orbit Inference card) */}
+        {/* Center solid accent gradient featured card (exact reference Orbit Inference match) */}
         <motion.figure
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 flex flex-col items-center justify-between rounded-2xl bg-[var(--primary-color)] px-7 py-10 text-center text-white shadow-[0_24px_55px_-22px_rgba(15,23,42,0.45)] transition-colors duration-200 lg:-my-5 lg:px-8 lg:py-12"
+          style={{
+            backgroundImage:
+              "linear-gradient(to bottom, var(--tertiary-color), var(--primary-color))",
+          }}
+          className="relative z-10 flex flex-col justify-between rounded-xl p-7 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.22),0_18px_40px_-20px_rgba(15,23,42,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3),0_24px_50px_-20px_rgba(15,23,42,0.52)] active:scale-[0.99] sm:p-8"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-white"
-            />
-            {featured.company}
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/25 backdrop-blur-sm">
+              <span
+                aria-hidden="true"
+                className="flex h-4 w-4 items-center justify-center rounded bg-white/20 text-[10px] font-bold"
+              >
+                {featured.company.slice(0, 1)}
+              </span>
+              {featured.company}
+            </div>
+
+            <blockquote className="mt-8 font-display text-[17px] font-medium leading-[1.6] tracking-[-0.01em] text-white/95 sm:text-[18px]">
+              &ldquo;{featured.quote}&rdquo;
+            </blockquote>
           </div>
 
-          <blockquote className="my-8 max-w-[26ch] font-display text-lg font-medium leading-[1.42] tracking-[-0.015em] text-white sm:text-xl">
-            &ldquo;{featured.quote}&rdquo;
-          </blockquote>
-
-          <figcaption className="flex flex-col items-center gap-2.5">
+          <figcaption className="mt-10 flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/30 bg-white/15 font-display text-xs font-semibold tracking-tight text-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 font-display text-xs font-semibold tracking-tight text-white ring-1 ring-white/35"
             >
               {featured.initials}
             </div>
@@ -82,14 +90,14 @@ export function SpotlightSection() {
                 {featured.author}
               </div>
               <div className="text-[11px] text-white/75">
-                {featured.role}, {featured.company}
+                {featured.role} at {featured.company}
               </div>
             </div>
           </figcaption>
         </motion.figure>
 
-        {/* Right stacked supporting quotes */}
-        <div className="flex flex-col divide-y divide-dotted divide-neutral-300/80 lg:border-l lg:border-dotted lg:border-neutral-300/80">
+        {/* Right stacked supporting cards */}
+        <div className="flex flex-col gap-2">
           {rightQuotes.map((item, index) => (
             <motion.figure
               key={item.id}
@@ -97,15 +105,15 @@ export function SpotlightSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: (index + 2) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-1 flex-col justify-between p-5 sm:p-7"
+              className="flex flex-1 flex-col justify-between rounded-xl bg-white p-6 ring-1 ring-black/[0.08] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-black/15 active:scale-[0.99]"
             >
-              <blockquote className="text-[14px] leading-relaxed text-neutral-700">
-                &ldquo;{item.quote}&rdquo;
+              <blockquote className="text-[14px] leading-relaxed text-neutral-800">
+                {item.quote}
               </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
+              <figcaption className="mt-8 flex items-center gap-3">
                 <div
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-semibold tracking-tight text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-semibold tracking-tight text-white shadow-xs"
                   style={{ backgroundColor: item.avatarBg }}
                 >
                   {item.initials}
@@ -115,7 +123,7 @@ export function SpotlightSection() {
                     {item.author}
                   </div>
                   <div className="truncate text-[11px] text-neutral-500">
-                    {item.role}, {item.company}
+                    {item.role} at {item.company}
                   </div>
                 </div>
               </figcaption>
@@ -134,55 +142,45 @@ export function WallSection() {
     <section
       id="wall"
       aria-label="Client notes"
-      className="relative scroll-mt-24 bg-white"
+      className="relative scroll-mt-24 bg-white px-2 pb-10 sm:px-3"
     >
-      {/* Clean 2x2 balanced architectural grid matching reference */}
-      <div className="grid grid-cols-1 md:grid-cols-2">
-        {items.map((item, index) => {
-          const isRight = index % 2 === 1;
-          const isTop = index < 2;
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+        {items.map((item, index) => (
+          <motion.figure
+            key={item.id}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.35,
+              delay: (index % 2) * 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="flex flex-col justify-between rounded-xl bg-white p-6 ring-1 ring-black/[0.08] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-black/15 active:scale-[0.99]"
+          >
+            <blockquote className="text-[14px] leading-relaxed text-neutral-800">
+              &ldquo;{item.quote}&rdquo;
+            </blockquote>
 
-          return (
-            <motion.figure
-              key={item.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.35,
-                delay: (index % 2) * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={`flex flex-col justify-between border-dotted border-neutral-300/80 p-6 sm:p-8 ${
-                isTop ? "border-b" : "border-b md:border-b-0"
-              } ${index === items.length - 1 ? "border-b-0" : ""} ${
-                isRight ? "md:border-l" : ""
-              }`}
-            >
-              <blockquote className="text-[14px] leading-relaxed text-neutral-700">
-                &ldquo;{item.quote}&rdquo;
-              </blockquote>
-
-              <figcaption className="mt-5 flex items-center gap-3">
-                <div
-                  aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-semibold tracking-tight text-white"
-                  style={{ backgroundColor: item.avatarBg }}
-                >
-                  {item.initials}
+            <figcaption className="mt-5 flex items-center gap-3">
+              <div
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[11px] font-semibold tracking-tight text-white shadow-xs"
+                style={{ backgroundColor: item.avatarBg }}
+              >
+                {item.initials}
+              </div>
+              <div className="min-w-0">
+                <div className="truncate text-xs font-semibold text-neutral-900">
+                  {item.author}
                 </div>
-                <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold text-neutral-900">
-                    {item.author}
-                  </div>
-                  <div className="truncate text-[11px] text-neutral-500">
-                    {item.role}, {item.company}
-                  </div>
+                <div className="truncate text-[11px] text-neutral-500">
+                  {item.role} at {item.company}
                 </div>
-              </figcaption>
-            </motion.figure>
-          );
-        })}
+              </div>
+            </figcaption>
+          </motion.figure>
+        ))}
       </div>
     </section>
   );

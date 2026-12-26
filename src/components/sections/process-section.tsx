@@ -636,7 +636,7 @@ export function ProcessSection() {
                 delay: (index % 2) * 0.08,
                 ease: "easeOut",
               }}
-              className={`flex flex-col gap-5 p-6 md:p-8 ${
+              className={`group flex flex-col gap-6 bg-white p-6 transition-colors duration-200 hover:bg-neutral-50/50 md:p-8 ${
                 isLeftColumn
                   ? "md:border-r md:border-dotted md:border-neutral-300/90"
                   : ""
@@ -648,11 +648,13 @@ export function ProcessSection() {
                     : ""
               }`}
             >
-              {renderScene(stage.id)}
+              <div className="scene-card-elevated rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-active:scale-[0.99]">
+                {renderScene(stage.id)}
+              </div>
 
               <div className="flex items-start gap-3">
                 <span
-                  className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-semibold ${badgeClasses(
+                  className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),0_2px_6px_-1px_rgba(0,0,0,0.18)] ring-1 ring-black/10 transition-transform duration-200 group-hover:scale-105 group-active:scale-95 ${badgeClasses(
                     stage.badgeColor
                   )}`}
                 >

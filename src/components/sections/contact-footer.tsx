@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { HighlightPhrase } from "@/components/architectural-frame";
 import { BrandMark } from "@/components/brand-mark";
 import { useInquiry } from "@/components/theme-provider";
@@ -51,14 +51,43 @@ function SocialIcon({ name }: { name: "x" | "github" | "linkedin" }) {
 
 export function ContactCtaSection() {
   const { openInquiry } = useInquiry();
-  const { contact } = siteConfig;
+  const { contact, work, brand } = siteConfig;
 
   return (
     <section
       id="contact"
-      className="scroll-mt-20 bg-white px-6 py-20 text-center sm:px-10 md:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-white px-6 py-24 text-center sm:px-10 md:py-32"
     >
-      <div className="mx-auto flex max-w-2xl flex-col items-center justify-center">
+      {/* Subtle project preview mosaic peeking from left & right edges matching reference */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden items-center justify-between gap-4 opacity-50 md:flex"
+      >
+        <div className="grid w-[34%] -translate-x-10 grid-cols-1 gap-4">
+          <div className="overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 shadow-sm">
+            <img src={work.items[0]?.image} alt="" className="aspect-[16/10] w-full object-cover" />
+          </div>
+          <div className="overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 shadow-sm">
+            <img src={work.items[1]?.image} alt="" className="aspect-[16/10] w-full object-cover" />
+          </div>
+        </div>
+        <div className="grid w-[34%] translate-x-10 grid-cols-1 gap-4">
+          <div className="overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 shadow-sm">
+            <img src={work.items[2]?.image} alt="" className="aspect-[16/10] w-full object-cover" />
+          </div>
+          <div className="overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-50 shadow-sm">
+            <img src={work.items[3]?.image} alt="" className="aspect-[16/10] w-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      {/* Radial white veil so headline & CTAs stay razor-sharp */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_75%_at_50%_50%,rgba(255,255,255,0.98)_45%,rgba(255,255,255,0.68)_78%,rgba(255,255,255,0.28)_100%)]"
+      />
+
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center justify-center">
         <h2 className="max-w-[24ch] font-display text-2xl font-semibold leading-[1.3] tracking-tight text-balance text-neutral-900 sm:text-3xl md:text-[2.15rem]">
           {contact.headlinePrefix}{" "}
           <HighlightPhrase>{contact.headlineHighlight}</HighlightPhrase>{" "}
@@ -69,15 +98,20 @@ export function ContactCtaSection() {
           <button
             type="button"
             onClick={() => openInquiry()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--primary-color)] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 active:scale-[0.98]"
+            className="btn-primary inline-flex cursor-pointer items-center gap-2.5 px-5 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
           >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-white/20 text-[11px] font-semibold tracking-tight text-white ring-1 ring-white/30"
+            >
+              {brand.contactName.slice(0, 1)}
+            </span>
             <span>{contact.primaryCta}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <a
             href="#pricing"
-            className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+            className="btn-secondary inline-flex items-center justify-center px-5 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
           >
             {contact.secondaryCta}
           </a>

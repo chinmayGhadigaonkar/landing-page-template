@@ -184,15 +184,11 @@ export function HeroSection() {
           <button
             type="button"
             onClick={() => openInquiry()}
-            style={{
-              boxShadow:
-                "0 8px 24px -6px color-mix(in srgb, var(--primary-color) 45%, transparent)",
-            }}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[var(--primary-color)] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 sm:w-auto"
+            className="btn-primary inline-flex w-full cursor-pointer items-center justify-center gap-2.5 px-5 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 sm:w-auto"
           >
             <span
               aria-hidden="true"
-              className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[11px] font-semibold tracking-tight text-white ring-1 ring-white/30"
+              className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-white/20 text-[11px] font-semibold tracking-tight text-white ring-1 ring-white/30"
             >
               {siteConfig.brand.contactName.slice(0, 1)}
             </span>
@@ -201,37 +197,40 @@ export function HeroSection() {
 
           <a
             href="#work"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-neutral-300 bg-white/90 px-5 py-2.5 text-sm font-medium text-neutral-800 shadow-xs transition-colors hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 sm:w-auto"
+            className="btn-secondary inline-flex w-full items-center justify-center gap-1.5 px-5 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 sm:w-auto"
           >
             <span>{siteConfig.hero.secondaryCta}</span>
             <ArrowDownRight className="h-4 w-4 text-neutral-500" aria-hidden="true" />
           </a>
         </motion.div>
 
-        {/* Client logo / mark row */}
+        {/* Client logo / mark row with icon tiles matching reference */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 border-t border-dotted border-neutral-300/80 pt-7 md:mt-14"
+          className="mt-12 pt-6 md:mt-14"
         >
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">
+          <p className="mx-auto max-w-[20ch] text-xs font-medium leading-snug text-neutral-700">
             {siteConfig.clientsLabel}
           </p>
 
-          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 sm:gap-x-8">
+          <ul className="mx-auto mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             {siteConfig.clients.map((client) => (
-              <li
-                key={client.id}
-                className="flex flex-col items-center justify-center gap-1 text-center"
-              >
-                <div className="flex items-center gap-2 text-neutral-700 transition-colors hover:text-neutral-950">
-                  <ClientGlyph id={client.id} />
-                  <span className="font-display text-sm font-semibold tracking-tight text-neutral-800">
-                    {client.name}
+              <li key={client.id}>
+                <div className="group flex cursor-default items-center gap-2.5 rounded-xl px-1.5 py-1 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-50 text-neutral-700 ring-1 ring-black/8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.8),0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 group-hover:bg-white group-hover:text-[var(--primary-color)] group-hover:ring-[var(--primary-color)]/25 group-hover:shadow-sm">
+                    <ClientGlyph id={client.id} />
                   </span>
+                  <div className="flex flex-col text-left">
+                    <span className="font-display text-sm font-medium leading-tight tracking-tight text-neutral-800 transition-colors group-hover:text-neutral-950">
+                      {client.name}
+                    </span>
+                    <span className="text-[11px] leading-tight text-neutral-500">
+                      {client.category}
+                    </span>
+                  </div>
                 </div>
-                <span className="text-xs text-neutral-500">{client.category}</span>
               </li>
             ))}
           </ul>
