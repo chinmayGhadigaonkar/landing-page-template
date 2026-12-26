@@ -629,29 +629,14 @@ export function ServicesSection() {
         </div>
       </div>
 
-      {/* Lower 6-item capability grid */}
-      <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-xl border border-dotted border-neutral-300/90 bg-white sm:grid-cols-2 lg:grid-cols-3">
-        {services.capabilities.map((capability, idx) => {
+      {/* Lower 6-item capability grid — open borderless 3x2 rhythm */}
+      <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 px-1 sm:grid-cols-2 lg:grid-cols-3">
+        {services.capabilities.map((capability) => {
           const Icon = CAPABILITY_ICONS[capability.icon];
           return (
-            <div
-              key={capability.id}
-              className={`flex flex-col gap-2.5 p-6 ${
-                idx < services.capabilities.length - 1
-                  ? "border-b border-dotted border-neutral-300/80"
-                  : ""
-              } ${
-                idx % 2 === 0 ? "sm:border-r sm:border-dotted sm:border-neutral-300/80" : "sm:border-r-0"
-              } ${
-                idx % 3 !== 2
-                  ? "lg:border-r lg:border-dotted lg:border-neutral-300/80"
-                  : "lg:border-r-0"
-              } ${
-                idx >= 3 ? "lg:border-b-0" : "lg:border-b"
-              } ${idx >= 4 ? "sm:border-b-0" : ""}`}
-            >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200/80 bg-neutral-50 text-[var(--primary-color)] transition-colors duration-200">
-                <Icon className="h-4 w-4" />
+            <div key={capability.id} className="flex flex-col gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-600">
+                <Icon className="h-[18px] w-[18px]" />
               </div>
               <h4 className="font-display text-sm font-semibold tracking-tight text-neutral-900 sm:text-[15px]">
                 {capability.title}

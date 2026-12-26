@@ -20,7 +20,7 @@ export function ArchitecturalFrame({ children }: ArchitecturalFrameProps) {
         />
 
         {/* Main bounded content column (max-w-[72rem]) */}
-        <div className="relative min-w-0 w-full max-w-[72rem] border-x border-dotted border-neutral-300/80 bg-white/75 md:border-x-0">
+        <div className="relative min-w-0 w-full max-w-[72rem] border-x border-dotted border-neutral-300/80 bg-white md:border-x-0">
           {children}
         </div>
 

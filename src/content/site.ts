@@ -471,6 +471,9 @@ export const siteConfig = {
   },
   faqs: {
     heading: "Have questions? Browse through our FAQs to find the answers you need.",
+    headlinePrefix: "Have questions? Browse through our",
+    headlineHighlight: "FAQs",
+    headlineSuffix: "to find the answers you need.",
     items: [
       {
         id: "faq-stack",
@@ -515,6 +518,9 @@ export const siteConfig = {
   },
   contact: {
     heading: "Let's get your website built and deployed in no time.",
+    headlinePrefix: "Let's get your website",
+    headlineHighlight: "built and deployed",
+    headlineSuffix: "in no time.",
     primaryCta: "Talk to Maya",
     secondaryCta: "Explore our pricing",
   },

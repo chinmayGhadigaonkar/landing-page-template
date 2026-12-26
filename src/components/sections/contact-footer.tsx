@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
+import { HighlightPhrase } from "@/components/architectural-frame";
 import { BrandMark } from "@/components/brand-mark";
 import { useInquiry } from "@/components/theme-provider";
 import { useCopyEmail } from "@/components/toast-provider";
@@ -55,18 +56,20 @@ export function ContactCtaSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 px-5 py-16 sm:px-8 md:px-10 md:py-20"
+      className="scroll-mt-20 bg-white px-6 py-20 text-center sm:px-10 md:py-28"
     >
-      <div className="mx-auto flex min-h-44 max-w-4xl flex-col items-center justify-center rounded-xl border border-dotted border-neutral-300/90 bg-white px-6 py-12 text-center shadow-[0_8px_30px_-22px_rgba(0,0,0,0.1)] sm:px-10 sm:py-14">
-        <h2 className="max-w-[26ch] font-display text-2xl font-semibold leading-[1.2] tracking-tight text-balance text-neutral-900 sm:text-3xl md:text-[2.15rem]">
-          {contact.heading}
+      <div className="mx-auto flex max-w-2xl flex-col items-center justify-center">
+        <h2 className="max-w-[24ch] font-display text-2xl font-semibold leading-[1.3] tracking-tight text-balance text-neutral-900 sm:text-3xl md:text-[2.15rem]">
+          {contact.headlinePrefix}{" "}
+          <HighlightPhrase>{contact.headlineHighlight}</HighlightPhrase>{" "}
+          {contact.headlineSuffix}
         </h2>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => openInquiry()}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--primary-color)] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 active:scale-[0.98]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[var(--primary-color)] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-[var(--tertiary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 active:scale-[0.98]"
           >
             <span>{contact.primaryCta}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -74,7 +77,7 @@ export function ContactCtaSection() {
 
           <a
             href="#pricing"
-            className="inline-flex items-center justify-center rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
           >
             {contact.secondaryCta}
           </a>
@@ -89,14 +92,13 @@ export function Footer() {
   const { copyEmail, copied } = useCopyEmail(brand.email);
 
   return (
-    <footer className="border-t border-dotted border-neutral-300/80 bg-white/80 px-5 pt-14 pb-24 sm:px-8 md:px-10 md:pt-16 md:pb-24">
+    <footer className="border-t border-dotted border-neutral-300/80 bg-white px-6 pt-14 pb-24 sm:px-10 md:px-12 md:pt-16 md:pb-24">
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-          {/* Brand column */}
           <div className="md:col-span-5">
             <a
               href="#home"
-              className="inline-flex items-center gap-2.5 text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 rounded-sm"
+              className="inline-flex items-center gap-2.5 rounded-sm text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
             >
               <BrandMark className="h-5 w-5 transition-colors duration-200" />
               <span className="font-display text-base font-semibold tracking-tight">
@@ -126,7 +128,6 @@ export function Footer() {
             </button>
           </div>
 
-          {/* Link columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7 md:pl-8">
             {footer.groups.map((group) => (
               <div key={group.title}>
@@ -138,7 +139,7 @@ export function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="text-sm text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 rounded-sm"
+                        className="rounded-sm text-sm text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
                       >
                         {link.label}
                       </a>
@@ -150,7 +151,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom row */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-dotted border-neutral-300/80 pt-6 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-500">
             <span>{brand.copyright}</span>

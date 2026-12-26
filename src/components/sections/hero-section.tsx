@@ -151,7 +151,7 @@ export function HeroSection() {
       </div>
 
       {/* Hero foreground content */}
-      <div className="relative z-10 mx-auto max-w-4xl px-5 pb-14 pt-32 text-center sm:px-8 sm:pt-36 md:pb-16 md:pt-44">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pb-10 pt-28 text-center sm:px-8 sm:pt-32 md:pb-12 md:pt-36">
         <motion.h1
           initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -213,7 +213,7 @@ export function HeroSection() {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 border-t border-dotted border-neutral-300/80 pt-8 md:mt-20"
+          className="mt-12 border-t border-dotted border-neutral-300/80 pt-7 md:mt-14"
         >
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">
             {siteConfig.clientsLabel}
