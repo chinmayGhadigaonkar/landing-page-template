@@ -116,7 +116,7 @@ export const siteConfig = {
     imageSrc: "/images/hero-alpine.jpg",
     imageAlt: "Misty alpine mountain ridge at first light fading into soft neutral sky",
   },
-  clientsLabel: "Selected teams we've partnered with",
+  clientsLabel: "Some of the companies we've worked with",
   clients: [
     { id: "kestrel", name: "Kestrel", category: "Hardware & audio" },
     { id: "boreal", name: "Boreal", category: "Cloud infrastructure" },

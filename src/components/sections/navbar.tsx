@@ -4,13 +4,12 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { BrandMark } from "@/components/brand-mark";
 import { useInquiry } from "@/components/theme-provider";
 
 /**
- * Floating centered top navigation bar with dotted vertical dividers
- * separating brand wordmark, anchor links with accent dot markers,
- * and primary inquiry CTA. Includes an accessible mobile drawer.
+ * Floating centered top navigation bar matching the live Aceternity reference:
+ * - max-w-3xl, h-14, rounded-xl pure white surface with dotted vertical dividers
+ * - Clean left wordmark, centered links with accent dots, double-ring gradient CTA
  */
 export function Navbar() {
   const { openInquiry } = useInquiry();
@@ -33,37 +32,36 @@ export function Navbar() {
   };
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-4 z-40 px-4 md:top-8">
+    <header className="pointer-events-none absolute inset-x-4 top-4 z-40 md:inset-x-0 md:top-8">
       <div className="pointer-events-auto mx-auto max-w-3xl">
         <nav
           aria-label="Primary navigation"
-          className="flex items-stretch justify-between rounded-xl border border-dotted border-neutral-300 bg-white/90 shadow-[0_8px_30px_rgb(0,0,0,0.05)] backdrop-blur-md"
+          className="flex h-14 items-stretch justify-between rounded-xl bg-white shadow-[0_8px_30px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.06]"
         >
-          {/* Left compartment: brand wordmark */}
-          <div className="flex items-center px-4 py-2.5 sm:px-5">
+          {/* Left compartment: clean brand wordmark */}
+          <div className="flex items-center px-5 sm:px-6">
             <a
               href="#home"
-              className="group inline-flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-neutral-900 transition-colors hover:text-[var(--primary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 rounded-sm"
+              className="rounded-sm font-display text-base font-semibold tracking-tight text-neutral-800 transition-colors hover:text-[var(--primary-color)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
             >
-              <BrandMark className="h-4 w-4 transition-transform duration-200 group-hover:scale-105" />
-              <span>{siteConfig.brand.wordmark}</span>
+              {siteConfig.brand.wordmark}
             </a>
           </div>
 
-          {/* Center compartment: desktop links */}
-          <div className="hidden flex-1 items-center justify-center border-x border-dotted border-neutral-300 px-5 md:flex">
+          {/* Center compartment: desktop links separated by accent dots */}
+          <div className="hidden flex-1 items-center justify-center border-x border-dotted border-neutral-300 px-6 md:flex">
             <ul className="flex items-center gap-4">
               {siteConfig.nav.links.map((link, index) => (
                 <li key={link.href} className="flex items-center gap-4">
                   {index > 0 && (
                     <span
                       aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-[var(--primary-color)] opacity-80"
+                      className="h-1 w-1 rounded-full bg-[var(--primary-color)]"
                     />
                   )}
                   <a
                     href={link.href}
-                    className="rounded-sm px-1 py-0.5 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+                    className="rounded-sm px-1 py-0.5 text-sm font-medium text-neutral-700 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
                   >
                     {link.label}
                   </a>
@@ -72,12 +70,12 @@ export function Navbar() {
             </ul>
           </div>
 
-          {/* Right compartment: primary CTA + mobile menu toggle */}
-          <div className="flex items-center gap-2 border-l border-dotted border-neutral-300 px-3 py-2 sm:px-4 md:border-l-0">
+          {/* Right compartment: double-ring gradient CTA + mobile menu toggle */}
+          <div className="flex items-center gap-2 border-l border-dotted border-neutral-300 px-3 sm:px-3.5 md:border-l-0">
             <button
               type="button"
               onClick={handleInquiryClick}
-              className="btn-primary hidden cursor-pointer items-center justify-center rounded-xl px-4 py-1.5 font-display text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 md:inline-flex"
+              className="hidden cursor-pointer items-center justify-center rounded-xl bg-gradient-to-b from-[var(--tertiary-color)] to-[var(--primary-color)] px-4 py-2 font-display text-sm font-medium text-white shadow-[0px_0px_10px_0px_rgba(255,255,255,0.2)_inset] ring-1 ring-white/20 ring-inset ring-offset-2 ring-offset-[var(--primary-color)] transition-all duration-200 hover:shadow-[0px_0px_20px_0px_rgba(255,255,255,0.4)_inset] hover:ring-white/40 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] md:inline-flex"
             >
               {siteConfig.nav.ctaLabel}
             </button>
@@ -88,7 +86,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2 md:hidden"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] md:hidden"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -106,7 +104,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.985 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 overflow-hidden rounded-lg border border-dotted border-neutral-300 bg-white/95 p-3 shadow-[0_14px_40px_rgb(0,0,0,0.08)] backdrop-blur-md md:hidden"
+              className="mt-2 overflow-hidden rounded-xl bg-white/95 p-3 shadow-[0_14px_40px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.06] backdrop-blur-md md:hidden"
             >
               <ul className="flex flex-col divide-y divide-dotted divide-neutral-200">
                 {siteConfig.nav.links.map((link) => (
@@ -114,7 +112,7 @@ export function Navbar() {
                     <a
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-between px-2.5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] rounded-sm"
+                      className="flex items-center justify-between rounded-sm px-2.5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:text-neutral-950"
                     >
                       <span>{link.label}</span>
                       <span
@@ -129,7 +127,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleInquiryClick}
-                  className="btn-primary inline-flex w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 font-display text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-color)] focus-visible:ring-offset-2"
+                  className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-gradient-to-b from-[var(--tertiary-color)] to-[var(--primary-color)] px-4 py-2.5 font-display text-sm font-medium text-white shadow-[0px_0px_10px_0px_rgba(255,255,255,0.2)_inset] ring-1 ring-white/20 ring-inset ring-offset-2 ring-offset-[var(--primary-color)] active:scale-[0.98]"
                 >
                   {siteConfig.nav.ctaLabel}
                 </button>

@@ -52,7 +52,7 @@ export function HighlightPhrase({
 }: HighlightPhraseProps) {
   return (
     <span
-      className={`inline-block rounded-[3px] bg-[var(--primary-color)] px-2 py-0.5 text-white transition-colors duration-200 ${className}`}
+      className={`bg-[var(--primary-color)] text-white transition-colors duration-200 ${className}`}
     >
       {children}
     </span>
