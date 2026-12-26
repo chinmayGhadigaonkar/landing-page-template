@@ -157,7 +157,7 @@ export function HeroSection() {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="h-full w-full object-cover object-[center_20%] contrast-[1.04] saturate-[1.15]"
+            className="h-full w-full object-cover object-[center_12%] contrast-[1.03] saturate-[1.08]"
           />
         </motion.div>
 
